@@ -1,0 +1,174 @@
+{
+  "displayName": "Richard C. Adleta",
+  "city": "Spokane, WA",
+  "title": "Senior Software Architect & Full-Stack Engineer",
+  "intro": "I build software with AI. At Nexxt, I built an assistant to help people write job posts. My work on Backlog.md lets coding agents use the same task list as the team.",
+  "url": "https://www.richardadleta.com/",
+  "pdf": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.pdf",
+  "full": "https://www.richardadleta.com/resume/full",
+  "selected": [
+    {
+      "match": "Model Context Protocol Implementation for Backlog.md",
+      "short": "Backlog.md",
+      "title": "One backlog for people and agents",
+      "one": "Connected coding agents to the task list the team already uses.",
+      "notes": [
+        [
+          "The problem",
+          "A coding agent needed to read tasks, update acceptance criteria and leave implementation notes in the same place as the people using Backlog.md."
+        ],
+        [
+          "The decision",
+          "I kept the Model Context Protocol (MCP) interface thin. It calls the existing task operations, so the command line and an agent follow the same rules."
+        ],
+        [
+          "The result",
+          "The project merged the contribution. A teammate can open a task and see what the agent changed, right alongside the rest of the work."
+        ]
+      ],
+      "link": "https://github.com/MrLesk/Backlog.md/pull/355",
+      "label": "Read the merged contribution",
+      "art": "tasks"
+    },
+    {
+      "match": "Resume Viewer",
+      "short": "Resume Viewer",
+      "title": "A resume you can explore",
+      "one": "Built an interactive reader and timeline around one JSON resume.",
+      "notes": [
+        [
+          "The problem",
+          "In 2025 I needed a resume for the first time since 2008. I wanted people to be able to see where I’d applied a skill."
+        ],
+        [
+          "The decision",
+          "I put the history in a JSON document, built a React viewer and added a timeline. The same viewer can open someone else’s resume."
+        ],
+        [
+          "The next question",
+          "Can a reader go from a point on the timeline to a specific decision I made and see the work for themselves?"
+        ]
+      ],
+      "link": "https://www.richardadleta.com/posts/resume-viewer-intro",
+      "label": "Read the original post",
+      "art": "arcs"
+    },
+    {
+      "match": "claude-iterate",
+      "short": "claude-iterate",
+      "title": "Keeping a longer task moving",
+      "one": "Built a command-line tool to run and check multi-step tasks with Claude Code.",
+      "notes": [
+        [
+          "The problem",
+          "A multi-step task can stop partway through a change. A finished response doesn’t tell me whether the work is complete."
+        ],
+        [
+          "The decision",
+          "I separated running a task from checking its result. The tool can start another pass when verification fails."
+        ],
+        [
+          "The result",
+          "I published the TypeScript command-line tool and wrote tests that can exercise it without calling the live service."
+        ]
+      ],
+      "link": "https://github.com/radleta/claude-iterate",
+      "label": "View the repository",
+      "art": "terminal"
+    }
+  ],
+  "roles": [
+    {
+      "name": "All Kids Network",
+      "start": "2014",
+      "one": "Built the publishing tools, search and deployment systems behind an educational website.",
+      "proof": "Built the React and TypeScript CMS, C# APIs and a search pipeline using AWS Lambda and OpenSearch.",
+      "prioritySkills": ["React", "C#", "AWS", "TypeScript"]
+    },
+    {
+      "name": "Nexxt",
+      "start": "2023",
+      "one": "Built an AI assistant for writing emails, creating web pages and drafting job posts.",
+      "proof": "Built an AI assistant that helped teams write emails, create web pages and draft job posts.",
+      "prioritySkills": ["OpenAI GPT", "C#", "Angular", "TypeScript"]
+    },
+    {
+      "name": "Splinterlands",
+      "start": "2022",
+      "one": "Helped design and ship games after serving as VP of Engineering and CTO.",
+      "proof": "Helped design and ship games using React, TypeScript and AWS after serving as CTO."
+    }
+  ],
+  "curated": [
+    {
+      "key": "ai",
+      "name": "AI development",
+      "intro": "Building an AI feature, giving agents access to tasks and checking the work they do.",
+      "items": [
+        {
+          "entry": "project-backlog-md",
+          "note": "Connected coding agents to an existing task system through MCP."
+        },
+        {
+          "entry": "role-nexxt-2023",
+          "note": "Built an assistant for writing job posts, emails and web pages."
+        },
+        {
+          "entry": "project-claude-iterate",
+          "note": "Separated running a task from checking the result with Claude Code."
+        },
+        {
+          "entry": "project-mdite",
+          "note": "Worked with Claude Code to build a tool for checking a network of Markdown files."
+        }
+      ]
+    },
+    {
+      "key": "lead",
+      "name": "Leading teams",
+      "intro": "Engineering leadership, growing teams and staying involved in delivery.",
+      "items": [
+        {
+          "entry": "role-splinterlands-2021",
+          "note": "Set product and technology strategy as CTO."
+        },
+        {
+          "entry": "role-splinterlands-2021-2",
+          "note": "Expanded the team while stabilizing a fast-growing game."
+        },
+        {
+          "entry": "role-all-kids-network-2014",
+          "note": "Led development from content tools to cloud operations."
+        }
+      ]
+    }
+  ],
+  "portrait": "https://www.richardadleta.com/assets/images/radleta_headshot_v4.png",
+  "signature": "assets/images/rca.svg",
+  "illustration": "assets/images/spokane.svg",
+  "tool": "https://resume-viewer.richardadleta.com/",
+  "introLinks": [
+    {
+      "label": "Nexxt",
+      "entry": "role-nexxt-2023"
+    },
+    {
+      "label": "Backlog.md",
+      "entry": "project-backlog-md"
+    }
+  ],
+  "prioritySkills": [
+    "React",
+    "TypeScript",
+    "C#",
+    "Software Architecture",
+    "AWS",
+    "Team Leadership",
+    "OpenAI GPT",
+    "Game Development",
+    "Executive Leadership",
+    "JavaScript",
+    "SQL Server"
+  ],
+  "education": "Oral Roberts University"
+}

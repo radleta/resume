@@ -1,66 +1,33 @@
-# Resume Template and Personal Resume
+# Richard C. Adleta’s resume
 
-This repository serves two purposes:
-1. **Personal Resume**: It contains the resume of Richard Adleta, showcasing his professional experience, skills, and projects.
-2. **Template**: It provides a customizable resume template that dynamically populates content from a JSON file. You can use this template to create and host your own resume.
+The [personal site](https://resume.richardadleta.com/) hosts a public JSON Resume and a small HTML page. The [shared Resume Viewer](https://github.com/radleta/resume-viewer) supplies the interactive Reader, Timeline, Connections, Projects and JSON views.
 
-## Project Structure
+## Content and presentation
 
+- [data/resume.json](data/resume.json) is the source visitors can download. Only put information intended for public viewing in this checkout.
+- [data/viewer.json](data/viewer.json) supplies display settings, the introduction, selected projects and additional context. It is a presentation layer. Changing it leaves the original document intact.
+- [index.html](index.html) provides the page title, a visible name, location and links to the full resume, PDF and JSON. These work before React starts and with JavaScript disabled.
+- [assets/js/scripts.js](assets/js/scripts.js) reads the Vite manifest, waits for its styles and loads the module. The static page remains visible until the Viewer signals readiness. A failed request offers a retry.
+
+### Keeping links in sync
+
+The introduction and selected examples refer to keys from Reader detail URLs. Match roles by organization and start date. Match projects by their full source name. When renaming or reordering records, check the introductory links, project details and both skill stories against the correct source entry. A missing or invalid presentation file leaves a neutral Reader with the original content.
+
+## Preview
+
+To preview both sites from sibling checkouts, run the following from this directory.
+
+```sh
+(cd ../resume-viewer && bash build.sh)
+node ../resume-viewer/scripts/preview.mjs .
 ```
-resume-template
-├── assets
-│   ├── css
-│   │   └── styles.css
-│   ├── js
-│   │   └── scripts.js
-├── data
-│   └── resume.json
-├── index.html
-├── README.md
-├── LICENSE
-└── .gitignore
-```
 
-## Getting Started
+Try [Reader](http://127.0.0.1:4006/#reader), the [AI development examples](http://127.0.0.1:4006/#connections?topic=story-ai), the [timeline](http://127.0.0.1:4006/#timeline) and the [general Viewer](http://127.0.0.1:4005/). The preview rewrites the manifest and example addresses on the fly. The checked-in HTML keeps its published URL.
 
-To use this repository as your own resume or as a template, follow these steps:
+For an independent check with the currently hosted Viewer, run `npm ci` and `npm start` here. Open [port 8080](http://localhost:8080/). That bundle can be an earlier version. If you are adapting this template, replace the fallback text, links, tab icon, page metadata and source file. Omit `data-viewer-profile` to leave out Richard’s artwork and editorial selections.
 
-### 1. **Clone the Repository**
-   - Click on the "Use this template" button on GitHub to create a new repository based on this template.
-   - Clone your new repository to your local machine using:
-     ```
-     git clone https://github.com/your-username/your-repo-name.git
-     ```
+## Deployment
 
-### 2. **Customize Your Resume**
-   - Open the `data/resume.json` file and update the information with your own resume details.
-   - Optionally, update the `index.html` file to adjust the layout or add custom elements.
+The [Pages workflow](.github/workflows/static.yml) deploys a push to `main`. The two sites use separate deployments. This host loads the Viewer’s current manifest at runtime, so a Viewer release can also change this page. Verify both hosts and their previous versions with the same data. Keep the previous build available for rollback.
 
-### 3. **Preview Locally**
-   - Install dependencies using `npm install`.
-   - Start a local server to preview your resume:
-     ```
-     npm start
-     ```
-   - Open your browser and navigate to `http://localhost:8080` to view your resume.
-
-### 4. **Set Up GitHub Pages**
-   - Push your changes to GitHub.
-   - Go to the repository settings on GitHub.
-   - Under the "Pages" section, select the main branch as the source for GitHub Pages.
-   - Your resume will be available at `https://your-username.github.io/your-repo-name/`.
-
-### 5. **Using the Template**
-   - Share your resume link with others or use it for job applications.
-   - To create a new resume, repeat the cloning process with this template.
-
-## Features
-
-- Dynamic content loading from `resume.json`.
-- Easy customization through CSS and HTML.
-- Simple setup for GitHub Pages hosting.
-- Fully responsive design.
-
-## License
-
-This project is open-source and available for anyone to use and modify under the MIT License. Enjoy creating your resume!
+[License](LICENSE)

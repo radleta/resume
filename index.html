@@ -1,16 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume Viewer</title>
-    <script src="assets/js/scripts.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Richard C. Adleta · Resume</title>
+    <meta
+      name="description"
+      content="Richard C. Adleta, Senior Software Architect and Full-Stack Engineer in Spokane. Explore experience, projects, skill connections and a printable resume."
+    />
+    <link rel="icon" href="assets/images/r3.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/js/scripts.js"></script>
   </head>
-  <body class="flex" style="min-height: 100vh">
+  <body>
+    <main id="resume-fallback">
+      <a href="https://www.richardadleta.com/" aria-label="Richard’s website"
+        ><img src="assets/images/rca.svg" width="96" height="40" alt=""
+      /></a>
+      <h1>Richard C. Adleta</h1>
+      <p>Senior Software Architect &amp; Full-Stack Engineer</p>
+      <p>Spokane, WA</p>
+      <nav aria-label="Resume formats">
+        <a href="https://www.richardadleta.com/resume/full">Read the full resume</a>
+        <a href="https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.pdf"
+          >Open PDF</a
+        >
+        <a href="data/resume.json" download="resume.json">Download JSON</a>
+      </nav>
+      <p role="status" id="viewer-message"></p>
+      <button type="button" id="retry" hidden>Try the interactive resume again</button>
+      <noscript>JavaScript is needed only for the interactive views.</noscript>
+    </main>
     <div
+      hidden
       id="resume-viewer"
       class="resume-viewer"
       data-json-resume-url="data/resume.json"
+      data-viewer-profile="data/viewer.json"
       data-vite-manifest="https://resume-viewer.richardadleta.com/.vite/manifest.json"
       data-vite-name="index"
     ></div>

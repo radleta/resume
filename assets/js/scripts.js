@@ -1,119 +1,84 @@
-/*
+// The fallback and React mount are siblings. Never replace working resume
+// links with an empty mount while fetching a remote manifest or its assets.
+(() => {
+  const viewer = document.getElementById('resume-viewer');
+  const fallback = document.getElementById('resume-fallback');
+  const message = document.getElementById('viewer-message');
+  const retry = document.getElementById('retry');
+  const controller = new AbortController();
+  const slow = setTimeout(() => {
+    message.textContent = 'Opening the interactive resume…';
+  }, 650);
+  const timeout = setTimeout(() => {
+    controller.abort();
+    fail();
+  }, 20000);
+  retry.addEventListener('click', () => window.location.reload());
 
-This script dynamically loads CSS and JS assets from a Vite manifest file and appends them to the document head.
-
-The manifest file is expected to have the following structure:
-{
-  "index.html": {
-    "file": "assets/index-CLkpor4F.js",
-    "name": "index",
-    "src": "index.html",
-    "isEntry": true,
-    "css": [
-      "assets/index-BucN6E0V.css"
-    ]
+  function finish() {
+    clearTimeout(slow);
+    clearTimeout(timeout);
+    legacy.disconnect();
   }
-}
-
-Usage:
-1. Add a `data-vite-manifest` attribute to an HTML element with the URL of the manifest file.
-2. Add a `data-vite-name` attribute to specify the entry name to load.
-
-Example:
-<div data-vite-manifest="/path/to/manifest.json" data-vite-name="index"></div>
-
-When the page loads, the script will fetch the manifest, find the specified entry, and append the corresponding CSS and JS files to the document head.
-
-*/
-
-function loadViteAssets(manifestUrl, name) {
-  // Validate input parameters
-  if (!manifestUrl) {
-    throw new Error("Manifest URL is required");
+  function show() {
+    finish();
+    viewer.hidden = false;
+    fallback.hidden = true;
   }
-  if (typeof manifestUrl !== "string") {
-    throw new Error("Manifest URL must be a string");
-  }
-  if (!name) {
-    throw new Error("Name is required");
-  }
-  if (typeof name !== "string") {
-    throw new Error("Name must be a string");
+  function fail() {
+    finish();
+    fallback.hidden = false;
+    viewer.hidden = true;
+    message.textContent =
+      'The interactive viewer couldn’t load. The resume and PDF are still available.';
+    retry.hidden = false;
   }
 
-  // Validate URL format
-  try {
-    new URL(manifestUrl);
-  } catch {
-    throw new Error("Invalid URL format for manifestUrl");
-  }
-
-  // Fetch the manifest file
-  fetch(manifestUrl)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(
-          `Failed to fetch manifest: ${response.status} ${response.statusText}`
-        );
-      }
-      return response.json();
-    })
-    .then((manifest) => {
-      // Find the entry with the specified name
-      const entry = Object.values(manifest).find((item) => item.name === name);
-      if (!entry) {
-        throw new Error(`Entry with name "${name}" not found in manifest`);
-      }
-
-      const appendedElements = []; // Track appended elements for cleanup
-
-      try {
-        // Resolve the base URL of the manifest
-        const manifestBaseUrl = new URL("../", manifestUrl).href;
-
-        // Append CSS files to the document head
-        if (entry.css && Array.isArray(entry.css)) {
-          entry.css.forEach((cssFile) => {
-            const link = document.createElement("link");
-            link.rel = "stylesheet";
-            link.href = new URL(cssFile, manifestBaseUrl).href; // Resolve relative path
-            document.head.appendChild(link);
-            appendedElements.push(link);
-          });
-        }
-
-        // Append the JS file to the document head
-        if (entry.file) {
-          const script = document.createElement("script");
-          script.type = "module";
-          script.src = new URL(entry.file, manifestBaseUrl).href; // Resolve relative path
-          document.head.appendChild(script);
-          appendedElements.push(script);
-        }
-      } catch (error) {
-        // Cleanup appended elements in case of an error
-        appendedElements.forEach((el) => el.remove());
-        throw error;
-      }
-    })
-    .catch((error) => {
-      // Log errors to the console
-      console.error("Error loading Vite assets:", error);
-    });
-}
-
-// Automatically load Vite assets for elements with the `data-vite-manifest` attribute
-document.addEventListener("DOMContentLoaded", () => {
-  const elements = document.querySelectorAll("[data-vite-manifest]");
-  elements.forEach((element) => {
-    const manifestUrl = element.getAttribute("data-vite-manifest");
-    const name = element.getAttribute("data-vite-name");
-
-    // Validate attributes and load assets
-    if (manifestUrl && name) {
-      loadViteAssets(manifestUrl, name);
-    } else {
-      console.error("Missing data-vite-manifest or data-vite-name attribute");
-    }
+  // During a staged upgrade the previous bundle has no readiness event.
+  const legacy = new MutationObserver(() => {
+    if (viewer.querySelector('.fill-screen h2')) show();
   });
-});
+  legacy.observe(viewer, { childList: true, subtree: true });
+  viewer.addEventListener('viewer:ready', show);
+  viewer.addEventListener('viewer:error', fail);
+
+  async function load() {
+    const manifestUrl = new URL(viewer.dataset.viteManifest, document.baseURI);
+    const response = await fetch(manifestUrl, {
+      signal: controller.signal,
+      credentials: 'omit',
+      cache: 'no-cache',
+    });
+    if (!response.ok) throw Error('Manifest unavailable');
+    const entries = await response.json();
+    const entry = Object.values(entries).find(
+      (item) => item.isEntry && item.name === viewer.dataset.viteName,
+    );
+    if (!entry?.file || !entry.css?.length) throw Error('Incomplete viewer entry');
+    const root = new URL('../', manifestUrl);
+    function asset(path) {
+      const url = new URL(path, root);
+      if (url.origin !== root.origin) throw Error('Unexpected asset origin');
+      return url.href;
+    }
+    await Promise.all(
+      entry.css.map(
+        (path) =>
+          new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = asset(path);
+            link.onload = resolve;
+            link.onerror = reject;
+            document.head.append(link);
+          }),
+      ),
+    );
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = asset(entry.file);
+    script.onerror = fail;
+    document.head.append(script);
+  }
+  load().catch(fail);
+})();
