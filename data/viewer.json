@@ -6,6 +6,30 @@
   "url": "https://www.richardadleta.com/",
   "pdf": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.pdf",
   "full": "https://www.richardadleta.com/resume/full",
+  "downloads": [
+    {
+      "label": "Condensed resume",
+      "files": {
+        "PDF": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.pdf",
+        "Word": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.docx",
+        "Markdown": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.md",
+        "ODT": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.odt",
+        "EPUB": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.epub",
+        "JSON": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_condensed.json"
+      }
+    },
+    {
+      "label": "Full resume",
+      "files": {
+        "PDF": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.pdf",
+        "Word": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.docx",
+        "Markdown": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.md",
+        "ODT": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.odt",
+        "EPUB": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.epub",
+        "JSON": "https://www.richardadleta.com/assets/downloads/adleta_richard_resume_full.json"
+      }
+    }
+  ],
   "selected": [
     {
       "match": "Model Context Protocol Implementation for Backlog.md",
