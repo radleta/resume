@@ -9,6 +9,8 @@ The [personal site](https://resume.richardadleta.com/) hosts a public JSON Resum
 - [index.html](index.html) provides the page title, a visible name, location and links to the full resume, every download format, PDF and JSON. These work before React starts and with JavaScript disabled.
 - [assets/js/scripts.js](assets/js/scripts.js) reads the Vite manifest, waits for its styles and loads the module. The static page remains visible until the Viewer signals readiness. A failed request offers a retry.
 
+The website link to all formats uses the original Explore My Career bookmark so it works with both layouts during a rollout. A late bundle cannot take over a timed-out page. Retry reloads the same address and fetches the manifest again.
+
 ### Keeping links in sync
 
 The introduction and selected examples refer to keys from Resume detail URLs. Match roles by organization and start date. Match projects by their full source name. When renaming or reordering records, check the introductory links, project details and both skill stories against the correct source entry. A missing or invalid presentation file opens the original content with the default presentation.
