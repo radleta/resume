@@ -1,4 +1,5 @@
 {
+  "palette": "ink",
   "displayName": "Richard C. Adleta",
   "city": "Spokane, WA",
   "title": "Senior Software Architect & Full-Stack Engineer",
@@ -76,7 +77,9 @@
       "link": "https://www.richardadleta.com/posts/resume-viewer-intro",
       "label": "Read the original post",
       "art": "arcs"
-    },
+    }
+  ],
+  "projects": [
     {
       "match": "claude-iterate",
       "short": "claude-iterate",
