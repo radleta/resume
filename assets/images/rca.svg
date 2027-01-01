@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 252 103">
   <title>Richard C. Adleta · A · Taper</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path[fill="#15202C"] { fill: #FCFCFA }
+      path[fill="#1857C8"] { fill: #83B6FF }
+    }
+  </style>
   <path fill="#15202C" d="M3 52C10 39 27 21 38 17Q46 14 47 22 C47 30 38 43 33 54Q41 46 46 39C61 20 77 8 81 10 L80 11L83 11L82 13Q86 14 83 18Q82 21 79 22L76 23L77 22L70 26 Q54 37 36 60C26 73 19 83 16 90L15 88L13 92L14 86 L11 91Q10 90 11 86L9 88C6 83 15 65 19 56L32 30 C27 29 9 46 3 52Z M15 82Q26 57 37 40Q24 63 15 82Z"/>
   <path fill="#15202C" d="M3 49C11 37 25 24 36 17Q20 29 3 49Z"/>
   <path fill="#15202C" d="M8 82C9 70 24 42 29 36Q11 69 8 82Z"/>

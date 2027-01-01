@@ -1,6 +1,9 @@
+:root {
+  background: #fcfcfa;
+  color: #142236;
+}
 body {
   margin: 0;
-  background: #fcfcfa;
 }
 #resume-viewer[hidden],
 #resume-fallback[hidden] {
@@ -9,7 +12,6 @@ body {
 #resume-fallback {
   width: min(88%, 860px);
   margin: clamp(44px, 12vh, 144px) auto;
-  color: #142236;
   font:
     400 18px/1.5 system-ui,
     sans-serif;
@@ -67,8 +69,35 @@ body {
 #retry[hidden] {
   display: none;
 }
+/* Render Ink before the shared bundle is available, including the
+   no-script, timeout and retry paths. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    background: #111e2c;
+    color: #fcfcfa;
+  }
+  #resume-fallback nav {
+    border-color: #394e64;
+  }
+  #resume-fallback nav a,
+  #retry {
+    color: #98c4ff;
+  }
+  #resume-fallback nav a:first-child {
+    background: #83b6ff;
+    color: #0b1a2e;
+  }
+  #resume-fallback :focus-visible {
+    outline-color: #a1d7ff;
+  }
+  #viewer-message {
+    color: #aabcce;
+  }
+}
 @media print {
-  body {
+  :root {
+    color-scheme: light only;
     background: white;
   }
   #viewer-message,
